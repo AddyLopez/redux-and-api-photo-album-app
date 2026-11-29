@@ -20,10 +20,11 @@ const UsersList = () => {
     dispatch(fetchUsers())
       .unwrap()
       .then(() => {
-        console.log("SUCCESS");
+        setIsLoadingUsers(false);
       })
-      .catch(() => {
-        console.log("FAIL");
+      .catch((error) => {
+        setLoadingUsersError(error);
+        setIsLoadingUsers(false);
       });
   }, [dispatch]);
 
