@@ -5,7 +5,7 @@ import axios from "axios";
 const fetchUsers = createAsyncThunk("users/fetch", async () => {
   const response = await axios.get("http://localhost:3005/users");
 
-  return response.data; // returns array of objects representing users
+  return response.data; // returns array of objects representing users that will be attached automatically to action.payload property
 });
 
 export { fetchUsers }; // request for users will be used to update state
