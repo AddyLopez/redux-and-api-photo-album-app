@@ -1,5 +1,22 @@
 {
-  "users": [{ "id": 1, "name": "Hiroshi" }],
+  "users": [
+    {
+      "id": 1,
+      "name": "Hiroshi"
+    },
+    {
+      "name": "Rogelio Schiller",
+      "id": 2
+    },
+    {
+      "name": "Daryl Brakus",
+      "id": 3
+    },
+    {
+      "name": "Jodi Monahan",
+      "id": 4
+    }
+  ],
   "albums": [],
   "photos": []
 }
