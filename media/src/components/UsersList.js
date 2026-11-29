@@ -16,7 +16,15 @@ const UsersList = () => {
   // listing dispatch in the dependency array is not necessary but resolves an error from ESLint
   useEffect(() => {
     setIsLoadingUsers(true);
-    console.log(dispatch(fetchUsers()));
+    // dispatch returns a Promise but behaves unconventionally by running the then function internally whether request is fulfilled or rejected. Unwrap enables conventional then/catch setup of the Promise
+    dispatch(fetchUsers())
+      .unwrap()
+      .then(() => {
+        console.log("SUCCESS");
+      })
+      .catch(() => {
+        console.log("FAIL");
+      });
   }, [dispatch]);
 
   const handleUserAdd = () => {
