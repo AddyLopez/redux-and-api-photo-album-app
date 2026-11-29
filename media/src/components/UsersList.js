@@ -19,12 +19,11 @@ const UsersList = () => {
     // dispatch returns a Promise but behaves unconventionally by running the then function internally whether request is fulfilled or rejected. Unwrap enables conventional then/catch setup of the Promise
     dispatch(fetchUsers())
       .unwrap()
-      .then(() => {
-        setIsLoadingUsers(false);
-      })
       .catch((error) => {
         setLoadingUsersError(error);
-        setIsLoadingUsers(false);
+      })
+      .finally(() => {
+        setIsLoadingUsers(false); // this code will run whether the request succeeds or fails
       });
   }, [dispatch]);
 
