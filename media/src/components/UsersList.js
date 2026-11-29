@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchUsers } from "../store";
+import { fetchUsers, addUser } from "../store";
+import Button from "./Button";
 import SkeletonLoader from "./SkeletonLoader";
 
 const UsersList = () => {
@@ -13,6 +14,10 @@ const UsersList = () => {
   useEffect(() => {
     dispatch(fetchUsers());
   }, [dispatch]);
+
+  const handleUserAdd = () => {
+    dispatch(addUser());
+  };
 
   if (isLoading) {
     return <SkeletonLoader times={6} className="h-10 w-full" />;
@@ -32,7 +37,15 @@ const UsersList = () => {
     );
   });
 
-  return <section>{renderedUsers}</section>;
+  return (
+    <section>
+      <div className="flex flex-row justify-betwee m-3">
+        <h1 className="m-2 text-xl">Users</h1>
+        <Button onClick={handleUserAdd}>+ Add User</Button>
+      </div>
+      {renderedUsers}
+    </section>
+  );
 };
 
 export default UsersList;
