@@ -7,6 +7,8 @@ import SkeletonLoader from "./SkeletonLoader";
 const UsersList = () => {
   const [isLoadingUsers, setIsLoadingUsers] = useState(false);
   const [loadingUsersError, setLoadingUsersError] = useState(null);
+  const [isCreatingUser, setIsCreatingUser] = useState(false);
+  const [creatingUserError, setCreatingUserError] = useState(null);
 
   const dispatch = useDispatch();
   const { data } = useSelector((state) => {
@@ -28,7 +30,15 @@ const UsersList = () => {
   }, [dispatch]);
 
   const handleUserAdd = () => {
-    dispatch(addUser());
+    setIsCreatingUser(true);
+    dispatch(addUser())
+      .unwrap()
+      .catch((error) => {
+        setCreatingUserError(error);
+      })
+      .finally(() => {
+        setIsCreatingUser(false);
+      });
   };
 
   if (isLoadingUsers) {
@@ -53,7 +63,12 @@ const UsersList = () => {
     <section>
       <div className="flex flex-row justify-betwee m-3">
         <h1 className="m-2 text-xl">Users</h1>
-        <Button onClick={handleUserAdd}>+ Add User</Button>
+        {isCreatingUser ? (
+          "Creating User..."
+        ) : (
+          <Button onClick={handleUserAdd}>+ Add User</Button>
+        )}
+        {creatingUserError && "Error creating user..."}
       </div>
       {renderedUsers}
     </section>
