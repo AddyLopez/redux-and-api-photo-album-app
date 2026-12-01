@@ -1,12 +1,31 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchUsers, addUser } from "../store";
 import Button from "./Button";
 import SkeletonLoader from "./SkeletonLoader";
 
+// custom hook
+const useThunk = (thunk) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const dispatch = useDispatch();
+
+  // useCallback is necessary for creating a stable identify for runThunk so that the useEffect in UsersList will not run over and over again.
+  const runThunk = useCallback(() => {
+    setIsLoading(true);
+    // dispatch returns a Promise but behaves unconventionally by running the then function internally whether request is fulfilled or rejected. Unwrap enables conventional then/catch setup of the Promise
+    dispatch(thunk())
+      .unwrap()
+      .catch((error) => setError(error))
+      .finally(() => setIsLoading(false)); // code in the finally function block will run whether the request succeeds or fails
+  }, [dispatch, thunk]);
+
+  return [runThunk, isLoading, error];
+};
+
 const UsersList = () => {
-  const [isLoadingUsers, setIsLoadingUsers] = useState(false);
-  const [loadingUsersError, setLoadingUsersError] = useState(null);
+  const [doFetchUsers, isLoadingUsers, loadingUsersError] =
+    useThunk(fetchUsers); // doFetchUsers is named to prevent a naming collision or confusion with fetchUsers
   const [isCreatingUser, setIsCreatingUser] = useState(false);
   const [creatingUserError, setCreatingUserError] = useState(null);
 
@@ -15,19 +34,10 @@ const UsersList = () => {
     return state.users;
   });
 
-  // listing dispatch in the dependency array is not necessary but resolves an error from ESLint
+  // listing doFetchUsers in the dependency array is not necessary but resolves an error from ESLint
   useEffect(() => {
-    setIsLoadingUsers(true);
-    // dispatch returns a Promise but behaves unconventionally by running the then function internally whether request is fulfilled or rejected. Unwrap enables conventional then/catch setup of the Promise
-    dispatch(fetchUsers())
-      .unwrap()
-      .catch((error) => {
-        setLoadingUsersError(error);
-      })
-      .finally(() => {
-        setIsLoadingUsers(false); // this code will run whether the request succeeds or fails
-      });
-  }, [dispatch]);
+    doFetchUsers();
+  }, [doFetchUsers]);
 
   const handleUserAdd = () => {
     setIsCreatingUser(true);
