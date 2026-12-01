@@ -11,14 +11,18 @@ const useThunk = (thunk) => {
   const dispatch = useDispatch();
 
   // useCallback is necessary for creating a stable identify for runThunk so that the useEffect in UsersList will not run over and over again.
-  const runThunk = useCallback(() => {
-    setIsLoading(true);
-    // dispatch returns a Promise but behaves unconventionally by running the then function internally whether request is fulfilled or rejected. Unwrap enables conventional then/catch setup of the Promise
-    dispatch(thunk())
-      .unwrap()
-      .catch((error) => setError(error))
-      .finally(() => setIsLoading(false)); // code in the finally function block will run whether the request succeeds or fails
-  }, [dispatch, thunk]);
+  // arg is provided in case it's necessary to provide an argumen to the this thunk. it is NOT the thunk passed in to dispatch
+  const runThunk = useCallback(
+    (arg) => {
+      setIsLoading(true);
+      // dispatch returns a Promise but behaves unconventionally by running the then function internally whether request is fulfilled or rejected. Unwrap enables conventional then/catch setup of the Promise
+      dispatch(thunk(arg))
+        .unwrap()
+        .catch((error) => setError(error))
+        .finally(() => setIsLoading(false)); // code in the finally function block will run whether the request succeeds or fails
+    },
+    [dispatch, thunk],
+  );
 
   return [runThunk, isLoading, error];
 };
@@ -26,10 +30,8 @@ const useThunk = (thunk) => {
 const UsersList = () => {
   const [doFetchUsers, isLoadingUsers, loadingUsersError] =
     useThunk(fetchUsers); // doFetchUsers is named to prevent a naming collision or confusion with fetchUsers
-  const [isCreatingUser, setIsCreatingUser] = useState(false);
-  const [creatingUserError, setCreatingUserError] = useState(null);
+  const [doCreateUser, isCreatingUser, creatingUserError] = useThunk(addUser); // doCreateUser is named to prevent a naming collision or confusion with addUser
 
-  const dispatch = useDispatch();
   const { data } = useSelector((state) => {
     return state.users;
   });
@@ -40,15 +42,7 @@ const UsersList = () => {
   }, [doFetchUsers]);
 
   const handleUserAdd = () => {
-    setIsCreatingUser(true);
-    dispatch(addUser())
-      .unwrap()
-      .catch((error) => {
-        setCreatingUserError(error);
-      })
-      .finally(() => {
-        setIsCreatingUser(false);
-      });
+    doCreateUser();
   };
 
   if (isLoadingUsers) {
