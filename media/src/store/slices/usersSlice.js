@@ -45,8 +45,9 @@ const usersSlice = createSlice({
     });
     builder.addCase(removeUser.fulfilled, (state, action) => {
       state.isLoading = false;
-      // FIX ME!!
-      console.log(action);
+      state.data = state.data.filter((user) => {
+        return user.id !== action.payload.id; // in the filtered array, only retain users whose ids don't match the payload's id
+      });
     });
     builder.addCase(removeUser.rejected, (state, action) => {
       state.isLoading = false;
