@@ -13,11 +13,17 @@ const UsersListItem = ({ user }) => {
   return (
     <div className="mb-2 border rounded">
       <div className="flex p-2 justify-between items-center cursor-pointer">
-        <Button loading={isLoadingUser} onClick={handleClick}>
-          <GoTrashcan></GoTrashcan>
-        </Button>
-        {removeUserError && <div>Error deleting user.</div>}
-        {user.name}
+        <div className="flex flex-row items-center justify-between">
+          <Button
+            loading={isLoadingUser}
+            onClick={handleClick}
+            className="mr-3"
+          >
+            <GoTrashcan className="cursor-pointer"></GoTrashcan>
+          </Button>
+          {removeUserError && <div>Error deleting user. </div>}
+          {user.name}
+        </div>
       </div>
     </div>
   );
