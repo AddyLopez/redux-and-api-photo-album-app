@@ -3,10 +3,10 @@ import axios from "axios";
 
 // user argument will have name and id properties
 const removeUser = createAsyncThunk("users/remove", async (user) => {
-  const response = await axios.delete(`http://localhost:3005/users/${user.id}`);
+  await axios.delete(`http://localhost:3005/users/${user.id}`);
 
-  // FIX THIS!!
-  return response.data;
+  // Returning response.data would make action.payload an empty object. To correctly update the slice, return the user object (that was removed), instead
+  return user;
 });
 
 export { removeUser };
