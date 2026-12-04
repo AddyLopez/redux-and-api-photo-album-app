@@ -3,6 +3,7 @@ import { removeUser } from "../store";
 import { useThunk } from "../hooks/useThunk";
 import Button from "./Button";
 import ExpandablePanel from "./ExpandablePanel";
+import AlbumsList from "./AlbumsList";
 
 const UsersListItem = ({ user }) => {
   const [doRemoveUser, isLoadingUser, removeUserError] = useThunk(removeUser);
@@ -22,7 +23,9 @@ const UsersListItem = ({ user }) => {
   );
 
   return (
-    <ExpandablePanel header={header}>EXPANDABLE PANEL CONTENT!</ExpandablePanel>
+    <ExpandablePanel header={header}>
+      <AlbumsList user={user} />
+    </ExpandablePanel>
   );
 };
 
