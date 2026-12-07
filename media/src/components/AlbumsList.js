@@ -4,7 +4,7 @@ import Button from "./Button";
 import AlbumsListItem from "./AlbumsListItem";
 
 const AlbumsList = ({ user }) => {
-  const { data, error, isLoading } = useFetchAlbumsQuery(user); // query hook runs immediately when component is first rendered
+  const { data, error, isFetching } = useFetchAlbumsQuery(user); // query hook runs immediately when component is first rendered
   const [addAlbum, results] = useAddAlbumMutation(); // mutation hook provides a function to run when changing some data
 
   const handleAddAlbum = () => {
@@ -12,7 +12,7 @@ const AlbumsList = ({ user }) => {
   };
 
   let content;
-  if (isLoading) {
+  if (isFetching) {
     content = <SkeletonLoader className="h-10 w-full" times={3} />;
   } else if (error) {
     content = <div>Error loading albums.</div>;
