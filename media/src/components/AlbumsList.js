@@ -8,7 +8,7 @@ const AlbumsList = ({ user }) => {
   const [addAlbum, results] = useAddAlbumMutation(); // mutation hook provides a function to run when changing some data
 
   const handleAddAlbum = () => {
-    addAlbum(user);
+    addAlbum(user); // argument here shows up as third argument to invalidatesTags in albumsApi.js endpoint
   };
 
   let content;
