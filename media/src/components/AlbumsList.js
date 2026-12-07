@@ -4,8 +4,8 @@ import ExpandablePanel from "./ExpandablePanel";
 import Button from "./Button";
 
 const AlbumsList = ({ user }) => {
-  const { data, error, isLoading } = useFetchAlbumsQuery(user);
-  const [addAlbum, results] = useAddAlbumMutation();
+  const { data, error, isLoading } = useFetchAlbumsQuery(user); // query hook runs immediately when component is first rendered
+  const [addAlbum, results] = useAddAlbumMutation(); // mutation hook provides a function to run when changing some data
 
   const handleAddAlbum = () => {
     addAlbum(user);
