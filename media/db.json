@@ -22,6 +22,11 @@
       "id": 3,
       "title": "Hiking Adventure",
       "userId": 1
+    },
+    {
+      "userId": 1,
+      "title": "Handcrafted Bronze Sausages",
+      "id": 4
     }
   ],
   "photos": []
