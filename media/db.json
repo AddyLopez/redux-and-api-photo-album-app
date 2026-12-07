@@ -27,6 +27,16 @@
       "userId": 1,
       "title": "Handcrafted Bronze Sausages",
       "id": 4
+    },
+    {
+      "userId": 1,
+      "title": "Handmade Frozen Cheese",
+      "id": 5
+    },
+    {
+      "userId": 1,
+      "title": "Small Granite Chips",
+      "id": 6
     }
   ],
   "photos": []
