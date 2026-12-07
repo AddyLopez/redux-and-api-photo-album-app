@@ -3,7 +3,7 @@ import { faker } from "@faker-js/faker"; // to generate fake data
 
 // not a back-end API. this Redux/React-side "API" facilitates interactions with JSON Server. a slice is created automatically
 // RTK Query will automatically generate custom hooks from listed endpoints. For example, fetchAlbums will correspond to a hook accessible as albumsApi.useFetchAlbumsQuery()
-// RTK Query tags system enables refetching of data with same arguments otherwise prevented by default request de-duplication
+// RTK Query tags system enables refetching of data with same arguments otherwise prevented by default request de-duplication.
 const albumsApi = createApi({
   reducerPath: "albums",
   baseQuery: fetchBaseQuery({
@@ -12,7 +12,9 @@ const albumsApi = createApi({
   endpoints(builder) {
     return {
       addAlbum: builder.mutation({
-        invalidatesTags: ["Album"],
+        invalidatesTags: (result, error, user) => {
+          return [{ type: "Album", id: user.id }];
+        },
         query: (user) => {
           return {
             url: "./albums",
@@ -25,7 +27,9 @@ const albumsApi = createApi({
         },
       }),
       fetchAlbums: builder.query({
-        providesTags: ["Album"],
+        providesTags: (result, error, user) => {
+          return [{ type: "Album", id: user.id }];
+        },
         query: (user) => {
           return {
             url: "/albums",
