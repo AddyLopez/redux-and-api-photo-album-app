@@ -14,8 +14,12 @@ const UsersListItem = ({ user }) => {
 
   const header = (
     <>
-      <Button loading={isLoadingUser} onClick={handleClick} className="mr-3">
-        <GoTrashcan className="cursor-pointer"></GoTrashcan>
+      <Button
+        loading={isLoadingUser}
+        onClick={handleClick}
+        className="mr-3 cursor-pointer"
+      >
+        <GoTrashcan></GoTrashcan>
       </Button>
       {removeUserError && <div>Error deleting user. </div>}
       {user.name}
