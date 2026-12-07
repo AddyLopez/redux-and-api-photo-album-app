@@ -17,6 +17,12 @@
       "id": 5
     }
   ],
-  "albums": [],
+  "albums": [
+    {
+      "id": 3,
+      "title": "Hiking Adventure",
+      "userId": 1
+    }
+  ],
   "photos": []
 }
