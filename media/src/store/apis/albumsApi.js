@@ -1,6 +1,13 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react"; // fetchBaseQuery function gives a preconfigured version of the fetch function
 import { faker } from "@faker-js/faker"; // to generate fake data
 
+// FOR TESTING IN DEVELOPMENT ONLY
+const pause = (duration) => {
+  return new Promise((resolve) => {
+    setTimeout(resolve, duration);
+  });
+};
+
 // not a back-end API. this Redux/React-side "API" facilitates interactions with JSON Server. a slice is created automatically
 // RTK Query will automatically generate custom hooks from listed endpoints. For example, fetchAlbums will correspond to a hook accessible as albumsApi.useFetchAlbumsQuery()
 // RTK Query tags system enables refetching of data with same arguments otherwise prevented by default request de-duplication.
@@ -8,6 +15,11 @@ const albumsApi = createApi({
   reducerPath: "albums",
   baseQuery: fetchBaseQuery({
     baseUrl: "http://localhost:3005",
+    fetchFn: async (...args) => {
+      // REMOVE IN PRODUCTION
+      await pause(1000);
+      return fetch(...args);
+    },
   }),
   endpoints(builder) {
     return {
