@@ -1,6 +1,5 @@
 import { useFetchAlbumsQuery, useAddAlbumMutation } from "../store";
 import SkeletonLoader from "./SkeletonLoader";
-import ExpandablePanel from "./ExpandablePanel";
 import Button from "./Button";
 import AlbumsListItem from "./AlbumsListItem";
 
