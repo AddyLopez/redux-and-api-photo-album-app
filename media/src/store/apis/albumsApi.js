@@ -8,7 +8,7 @@ const pause = (duration) => {
   });
 };
 
-// not a back-end API. this Redux/React-side "API" facilitates interactions with JSON Server. a slice is created automatically
+// not a back-end API. this Redux/React-side "API" facilitates interactions with JSON Server. a slice and middleware are created automatically
 // RTK Query will automatically generate custom hooks from listed endpoints. For example, fetchAlbums will correspond to a hook accessible as albumsApi.useFetchAlbumsQuery()
 // RTK Query tags system enables refetching of data with same arguments otherwise prevented by default request de-duplication.
 const albumsApi = createApi({
