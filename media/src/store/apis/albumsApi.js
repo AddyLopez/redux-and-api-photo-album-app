@@ -17,7 +17,7 @@ const albumsApi = createApi({
     baseUrl: process.env.REACT_APP_API_URL,
     fetchFn: async (...args) => {
       // REMOVE IN PRODUCTION
-      await pause(1000);
+      await pause(500);
       return fetch(...args);
     },
   }),
