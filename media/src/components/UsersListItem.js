@@ -19,7 +19,7 @@ const UsersListItem = ({ user }) => {
         onClick={handleClick}
         className="mr-3 cursor-pointer"
       >
-        <GoTrashcan></GoTrashcan>
+        <GoTrashcan />
       </Button>
       {removeUserError && <div>Error deleting user. </div>}
       {user.name}
