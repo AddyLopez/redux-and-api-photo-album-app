@@ -1,8 +1,8 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { faker } from "@faker-js/faker"; // used to generate a url path to a random image (150 px by 150 px) hosted online
 
 // not a back-end API. this Redux/React-side "API" facilitates interactions with JSON Server. a slice and middleware are created automatically
 // RTK Query will automatically generate custom hooks from listed endpoints. For example, removePhoto will correspond to a hook accessible as albumsApi.useRemovePhotoMutation()
+// Picsum is used to generate a url path to a random image (150 px by 150 px) hosted online
 const photosApi = createApi({
   reducerPath: "photos",
   baseQuery: fetchBaseQuery({
@@ -25,7 +25,7 @@ const photosApi = createApi({
             method: "POST",
             body: {
               albumId: album.id,
-              url: faker.image.abstract(150, 150, true),
+              url: "https://picsum.photos/250",
             },
           };
         },
