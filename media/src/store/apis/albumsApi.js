@@ -14,7 +14,7 @@ const pause = (duration) => {
 const albumsApi = createApi({
   reducerPath: "albums",
   baseQuery: fetchBaseQuery({
-    baseUrl: "http://localhost:3005",
+    baseUrl: process.env.REACT_APP_API_URL,
     fetchFn: async (...args) => {
       // REMOVE IN PRODUCTION
       await pause(1000);

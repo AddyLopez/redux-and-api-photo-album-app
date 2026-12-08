@@ -3,7 +3,9 @@ import axios from "axios";
 import { faker } from "@faker-js/faker"; // library to generate fake data
 
 const addUser = createAsyncThunk("users/add", async () => {
-  const response = await axios.post("http://localhost:3005/users", {
+  const apiURL = `${process.env.REACT_APP_API_URL}/users`;
+
+  const response = await axios.post(apiURL, {
     name: faker.name.fullName(),
   });
 

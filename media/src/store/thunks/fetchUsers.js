@@ -3,7 +3,9 @@ import axios from "axios";
 
 // "users/fetch" is the base type that describes the request's purpose
 const fetchUsers = createAsyncThunk("users/fetch", async () => {
-  const response = await axios.get("http://localhost:3005/users");
+  const apiURL = `${process.env.REACT_APP_API_URL}/users`;
+
+  const response = await axios.get(apiURL);
 
   await pause(1000); // FOR DEVELOPMENT ONLY, add in a one second pause for testing
 
