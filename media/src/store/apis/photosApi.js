@@ -25,7 +25,7 @@ const photosApi = createApi({
             method: "POST",
             body: {
               albumId: album.id,
-              url: "https://picsum.photos/250",
+              url: `https://picsum.photos/seed/${Math.random()}/150/150`,
             },
           };
         },
