@@ -25,19 +25,85 @@
     },
     {
       "userId": 1,
-      "title": "Handcrafted Bronze Sausages",
+      "title": "Tasty Granite Soap",
+      "id": 7
+    },
+    {
+      "userId": 3,
+      "title": "Refined Soft Pizza",
+      "id": 8
+    },
+    {
+      "userId": 5,
+      "title": "Rustic Concrete Gloves",
+      "id": 9
+    },
+    {
+      "userId": 5,
+      "title": "Rustic Wooden Car",
+      "id": 10
+    },
+    {
+      "userId": 5,
+      "title": "Modern Granite Salad",
+      "id": 11
+    }
+  ],
+  "photos": [
+    {
+      "albumId": 3,
+      "url": "https://picsum.photos/250",
       "id": 4
     },
     {
-      "userId": 1,
-      "title": "Handmade Frozen Cheese",
-      "id": 5
+      "albumId": 3,
+      "url": "https://picsum.photos/seed/0.9196393438471644/150/150",
+      "id": 7
     },
     {
-      "userId": 1,
-      "title": "Small Granite Chips",
-      "id": 6
+      "albumId": 3,
+      "url": "https://picsum.photos/seed/0.19005842049277477/150/150",
+      "id": 8
+    },
+    {
+      "albumId": 3,
+      "url": "https://picsum.photos/seed/0.1273223564483833/150/150",
+      "id": 9
+    },
+    {
+      "albumId": 8,
+      "url": "https://picsum.photos/seed/0.6031957134541298/150/150",
+      "id": 10
+    },
+    {
+      "albumId": 8,
+      "url": "https://picsum.photos/seed/0.2175406385141574/150/150",
+      "id": 11
+    },
+    {
+      "albumId": 8,
+      "url": "https://picsum.photos/seed/0.47073250479139184/150/150",
+      "id": 12
+    },
+    {
+      "albumId": 10,
+      "url": "https://picsum.photos/seed/0.5744395423434596/150/150",
+      "id": 13
+    },
+    {
+      "albumId": 11,
+      "url": "https://picsum.photos/seed/0.7060354337840835/150/150",
+      "id": 14
+    },
+    {
+      "albumId": 11,
+      "url": "https://picsum.photos/seed/0.6159215596491628/150/150",
+      "id": 15
+    },
+    {
+      "albumId": 9,
+      "url": "https://picsum.photos/seed/0.44111164899619104/150/150",
+      "id": 16
     }
-  ],
-  "photos": []
+  ]
 }
