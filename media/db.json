@@ -47,6 +47,11 @@
       "userId": 5,
       "title": "Modern Granite Salad",
       "id": 11
+    },
+    {
+      "userId": 2,
+      "title": "Handmade Cotton Cheese",
+      "id": 12
     }
   ],
   "photos": [
@@ -104,6 +109,46 @@
       "albumId": 9,
       "url": "https://picsum.photos/seed/0.44111164899619104/150/150",
       "id": 16
+    },
+    {
+      "albumId": 12,
+      "url": "https://picsum.photos/seed/0.7510532719291474/150/150",
+      "id": 17
+    },
+    {
+      "albumId": 12,
+      "url": "https://picsum.photos/seed/0.4535183492687651/150/150",
+      "id": 18
+    },
+    {
+      "albumId": 12,
+      "url": "https://picsum.photos/seed/0.14050125070644703/150/150",
+      "id": 19
+    },
+    {
+      "albumId": 12,
+      "url": "https://picsum.photos/seed/0.9291223232356344/150/150",
+      "id": 20
+    },
+    {
+      "albumId": 12,
+      "url": "https://picsum.photos/seed/0.6764091232791841/150/150",
+      "id": 21
+    },
+    {
+      "albumId": 12,
+      "url": "https://picsum.photos/seed/0.39777406018793104/150/150",
+      "id": 22
+    },
+    {
+      "albumId": 12,
+      "url": "https://picsum.photos/seed/0.14620413473323934/150/150",
+      "id": 23
+    },
+    {
+      "albumId": 12,
+      "url": "https://picsum.photos/seed/0.32727184932627174/150/150",
+      "id": 24
     }
   ]
 }
